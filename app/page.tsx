@@ -26,6 +26,10 @@ const imgs = {
   hero: "/images/hero.png", flagship: "/images/flagship.png", wild: "/images/wild.png",
   compact: "/images/compact.png", camp: "/images/camp.png", night: "/images/night.png",
   home: "/images/home.png", tech: "/images/tech.jpg", studio: "/images/studio.jpg",
+  commercial: "/images/commercial.png", utility: "/images/utility.jpg", field: "/images/pro-field.png",
+  rv: "/images/rv-life.png", jungle: "/images/jungle-series.png", workshop: "/images/workshop-series.png",
+  solarRv: "/images/solar-rv.png", alpine: "/images/alpine.png", atlasBlack: "/images/atlas-black.png",
+  atlasNeon: "/images/atlas-neon.png", atlasRed: "/images/atlas-red.png", compactRange: "/images/compact-range.png",
 };
 
 export default function Home() {
@@ -59,7 +63,34 @@ export default function Home() {
       </div>
     </section>
 
+    <section className="collection-section">
+      <div className="collection-intro"><span className="kicker">MORE WAYS TO POWER</span><h2>Find your<br/><i>perfect fit.</i></h2><p>From a compact everyday companion to a high-output mobile hub, the Boossom family scales with your ambition.</p></div>
+      <div className="collection-grid">
+        <article className="collection-card collection-wide"><img src={imgs.atlasBlack} alt="Boossom Atlas high-output wheeled power station"/><div><span>HIGH OUTPUT</span><h3>Atlas Pro</h3><p>Large-format mobile energy for demanding equipment and extended backup.</p></div></article>
+        <article className="collection-card"><img src={imgs.compactRange} alt="Compact Boossom portable power range"/><div><span>COMPACT SERIES</span><h3>Power, your size</h3></div></article>
+        <article className="collection-card"><img src={imgs.utility} alt="Compact outdoor mobile power supply"/><div><span>ESSENTIAL</span><h3>Utility Core</h3></div></article>
+        <article className="collection-card collection-bright"><img src={imgs.commercial} alt="Commercial charging and energy cabinet"/><div><span>COMMERCIAL</span><h3>Fleet & facility energy</h3></div></article>
+      </div>
+    </section>
+
     <section className="statement"><span>DESIGNED AROUND YOU</span><h2>Quiet energy.<br/><i>Bold possibilities.</i></h2><p>Portable power should be simple to choose, effortless to live with and ready before you need it.</p></section>
+
+    <section className="worlds-section">
+      <div className="section-head"><div><span className="kicker">POWER WITHOUT BOUNDARIES</span><h2>Made for every world.</h2></div><p>Energy for long roads, remote peaks, creative work and the moments that happen far from a wall outlet.</p></div>
+      <div className="worlds-grid">
+        <article className="world-tile world-tall"><img src={imgs.rv} alt="Boossom portable energy for RV travel"/><div><span>ROAD LIFE</span><h3>Take home further</h3><p>Flexible energy for road trips, camp kitchens and mobile living.</p></div></article>
+        <article className="world-tile"><img src={imgs.field} alt="Remote drone operation powered in the mountains"/><div><span>FIELD WORK</span><h3>Create beyond the grid</h3></div></article>
+        <article className="world-tile"><img src={imgs.alpine} alt="Portable energy used in an alpine environment"/><div><span>EXTREME TERRAIN</span><h3>Built for the next summit</h3></div></article>
+        <article className="world-tile world-wide"><img src={imgs.solarRv} alt="Solar powered RV travel with Boossom energy"/><div><span>SOLAR MOBILITY</span><h3>Follow the sun</h3><p>Pair mobile living with renewable charging for a freer route.</p></div></article>
+        <article className="world-tile"><img src={imgs.workshop} alt="Boossom compact power stations in a workshop"/><div><span>AFTER HOURS</span><h3>Keep ideas running</h3></div></article>
+        <article className="world-tile"><img src={imgs.jungle} alt="Boossom nature edition power station collection"/><div><span>NATURE EDITION</span><h3>Energy in full color</h3></div></article>
+      </div>
+    </section>
+
+    <section className="colorways">
+      <div className="colorways-copy"><span className="kicker">ATLAS SIGNATURE</span><h2>Performance with personality.</h2><p>Three distinctive visual treatments turn serious mobile energy into a design statement.</p><a href="#contact">Discuss custom configurations →</a></div>
+      <div className="colorway-gallery"><figure><img src={imgs.atlasNeon} alt="Boossom Atlas with blue and violet illuminated accents"/><figcaption>Electric Night</figcaption></figure><figure><img src={imgs.atlasRed} alt="Boossom Atlas with red illuminated accents"/><figcaption>Signal Red</figcaption></figure></div>
+    </section>
 
     <section className="use-section" id="use-cases"><div className="section-head light"><div><span className="kicker">FROM SUNRISE TO AFTER DARK</span><h2>{t.use}</h2></div><p>One adaptable range, shaped for the places life takes you.</p></div>
       <div className="use-grid"><article className="use-card large"><img src={imgs.camp} alt="Family camping with Boossom portable power"/><div><span>01</span><h3>Camp further</h3><p>Keep the lights warm and the essentials running.</p></div></article><article className="use-card"><img src={imgs.home} alt="Boossom home backup power during an outdoor dinner"/><div><span>02</span><h3>Live uninterrupted</h3><p>Comfort and connection when the grid steps away.</p></div></article><article className="use-card"><img src={imgs.night} alt="Community gathering powered by portable energy"/><div><span>03</span><h3>Power community</h3><p>Light, learning and connection beyond the grid.</p></div></article></div>
