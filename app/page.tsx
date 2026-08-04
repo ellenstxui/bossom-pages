@@ -78,10 +78,10 @@ export default function Home() {
     <section className="worlds-section">
       <div className="section-head"><div><span className="kicker">POWER WITHOUT BOUNDARIES</span><h2>Made for every world.</h2></div><p>Energy for long roads, remote peaks, creative work and the moments that happen far from a wall outlet.</p></div>
       <div className="worlds-grid">
-        <article className="world-tile world-tall"><img src={imgs.rv} alt="Boossom portable energy for RV travel"/><div><span>ROAD LIFE</span><h3>Take home further</h3><p>Flexible energy for road trips, camp kitchens and mobile living.</p></div></article>
+        <article className="world-tile"><img src={imgs.rv} alt="Boossom portable energy for RV travel"/><div><span>ROAD LIFE</span><h3>Take home further</h3><p>Flexible energy for road trips, camp kitchens and mobile living.</p></div></article>
         <article className="world-tile"><img src={imgs.field} alt="Remote drone operation powered in the mountains"/><div><span>FIELD WORK</span><h3>Create beyond the grid</h3></div></article>
         <article className="world-tile"><img src={imgs.alpine} alt="Portable energy used in an alpine environment"/><div><span>EXTREME TERRAIN</span><h3>Built for the next summit</h3></div></article>
-        <article className="world-tile world-wide"><img src={imgs.solarRv} alt="Solar powered RV travel with Boossom energy"/><div><span>SOLAR MOBILITY</span><h3>Follow the sun</h3><p>Pair mobile living with renewable charging for a freer route.</p></div></article>
+        <article className="world-tile"><img src={imgs.solarRv} alt="Solar powered RV travel with Boossom energy"/><div><span>SOLAR MOBILITY</span><h3>Follow the sun</h3><p>Pair mobile living with renewable charging for a freer route.</p></div></article>
         <article className="world-tile"><img src={imgs.workshop} alt="Boossom compact power stations in a workshop"/><div><span>AFTER HOURS</span><h3>Keep ideas running</h3></div></article>
         <article className="world-tile"><img src={imgs.jungle} alt="Boossom nature edition power station collection"/><div><span>NATURE EDITION</span><h3>Energy in full color</h3></div></article>
       </div>
