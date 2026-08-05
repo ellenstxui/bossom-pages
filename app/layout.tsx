@@ -8,11 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = h.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
   const image = `${protocol}://${host}/og.png`;
   return {
-    title: "Boossom | Portable Power for Life Everywhere",
-    description: "Explore Boossom portable energy solutions for home backup, outdoor adventures, remote work and life beyond the grid.",
+    title: "Bossom | Portable Power for Life Everywhere",
+    description: "Explore Bossom portable energy solutions for home backup, outdoor adventures, remote work and life beyond the grid.",
     icons: { icon: "/favicon.svg" },
-    openGraph: { title: "Boossom Portable Power", description: "Power what matters. Wherever life goes.", type: "website", images: [{ url: image, width: 1680, height: 945, alt: "Boossom portable power at camp" }] },
-    twitter: { card: "summary_large_image", title: "Boossom Portable Power", description: "Power what matters. Wherever life goes.", images: [image] },
+    openGraph: { title: "Bossom Portable Power", description: "Power what matters. Wherever life goes.", type: "website", images: [{ url: image, width: 1680, height: 945, alt: "Bossom portable power at camp" }] },
+    twitter: { card: "summary_large_image", title: "Bossom Portable Power", description: "Power what matters. Wherever life goes.", images: [image] },
   };
 }
 
