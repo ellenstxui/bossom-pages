@@ -48,9 +48,9 @@ export default function Home() {
       <label className="lang"><span>◉</span><select aria-label="Choose language" value={lang} onChange={e => setLang(e.target.value as Lang)}>{languages.map(([v,n]) => <option value={v} key={v}>{n}</option>)}</select></label>
     </header>
 
-    <section className="campaign-hero" id="top">
-      <img src={imgs.hero} alt="Bossom outdoor power campaign" />
-      <a href="#products" aria-label={t.shop}></a>
+    <section className="hero" id="top" style={{backgroundImage:`linear-gradient(90deg,rgba(6,14,16,.93) 0%,rgba(6,14,16,.74) 34%,rgba(6,14,16,.18) 72%),url('${imgs.hero}')`}}>
+      <div className="hero-copy"><span className="eyebrow">{t.eyebrow}</span><h1>{t.hero}</h1><p>{t.sub}</p><div className="actions"><a className="btn primary" href="#products">{t.shop} <b>→</b></a><a className="btn glass" href="#contact">{t.talk}</a></div></div>
+      <div className="hero-stats"><div><b>Outdoor</b><span>Adventure ready</span></div><div><b>Home</b><span>Backup confidence</span></div><div><b>Mobile</b><span>Power on demand</span></div></div>
     </section>
 
     <section className="trust"><span>POWER YOUR</span><b>HOME</b><b>JOURNEY</b><b>WORK</b><b>FREEDOM</b></section>
@@ -98,9 +98,7 @@ export default function Home() {
 
     <section className="why" id="why"><div className="why-image"><img src={imgs.tech} alt="Transparent cutaway showing internal battery architecture"/><span>Engineered inside out</span></div><div className="why-copy"><span className="kicker">BOSSOM BY DESIGN</span><h2>{t.why}</h2><div className="benefits"><div><b>01</b><h3>Easy to understand</h3><p>Clear interfaces and thoughtful controls put power at your fingertips.</p></div><div><b>02</b><h3>Ready to move</h3><p>Purposeful handles, balanced forms and durable enclosures go wherever you do.</p></div><div><b>03</b><h3>Made to fit life</h3><p>From personal devices to demanding environments, choose the right scale with confidence.</p></div></div></div></section>
 
-    <section className="contact" id="contact"><div className="contact-bg" style={{backgroundImage:`linear-gradient(90deg,rgba(7,18,17,.92),rgba(7,18,17,.62)),url('${imgs.studio}')`}}><span className="kicker">GLOBAL SALES & PARTNERSHIPS</span><h2>{t.contact}</h2><p>{t.contactSub}</p><div className="actions"><a className="btn primary" href="mailto:ellenstxui@gmail.com?subject=Bossom%20Power%20Inquiry">{t.email} ↗</a><button className="btn glass" onClick={() => navigator.clipboard?.writeText("blossomstxui")}>{t.wechat}: blossomstxui</button></div><small>ellenstxui@gmail.com · WeChat APP: blossomstxui</small></div></section>
-
-    <section className="bottom-visual" aria-label="Bossom portable power collection"><img src={imgs.bottomVisual} alt="Two Bossom portable power stations" /></section>
+    <section className="contact" id="contact"><div className="contact-bg" style={{backgroundImage:`linear-gradient(90deg,rgba(7,18,17,.93),rgba(7,18,17,.64),rgba(7,18,17,.18)),url('${imgs.bottomVisual}')`}}><span className="kicker">GLOBAL SALES & PARTNERSHIPS</span><h2>{t.contact}</h2><p>{t.contactSub}</p><div className="actions"><a className="btn primary" href="mailto:ellenstxui@gmail.com?subject=Bossom%20Power%20Inquiry">{t.email} ↗</a><button className="btn glass" onClick={() => navigator.clipboard?.writeText("blossomstxui")}>{t.wechat}: blossomstxui</button></div><small>ellenstxui@gmail.com · WeChat APP: blossomstxui</small></div></section>
 
     <footer><a className="brand inverse" href="#top"><span className="brand-mark">B</span>bossom</a><p>Portable energy for home, work and the world beyond.</p><div><a href="mailto:ellenstxui@gmail.com">Email</a><a href="#products">Products</a><a href="#use-cases">Use cases</a></div><small>© 2026 Bossom. Product configurations and availability are confirmed during inquiry.</small></footer>
   </main>
