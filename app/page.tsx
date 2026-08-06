@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 const languages = [
   ["en", "English"], ["zh", "中文"], ["fr", "Français"], ["it", "Italiano"],
@@ -32,11 +32,68 @@ const imgs = {
   atlasNeon: "/images/atlas-neon-bossom.png", atlasRed: "/images/atlas-red-bossom.png", compactRange: "/images/compact-range-bossom-v2.png",
 };
 
+const heroSlides = [
+  { image: imgs.hero, label: "Outdoor freedom", position: "center" },
+  { image: "/images/hero-smart-home.png", label: "Smart home energy", position: "center" },
+  { image: "/images/hero-kitchen-backup.png", label: "Whole-home backup", position: "center" },
+  { image: "/images/hero-ev-home.png", label: "Home and EV power", position: "center" },
+  { image: "/images/hero-rv-desert.png", label: "Road-trip independence", position: "center" },
+];
+
+const quickLinks = [
+  ["Whole-Home Backup", "#why"], ["Hassle-Free Home Improvement", "#products"],
+  ["Outdoor Comfort", "#use-cases"], ["Quick Getaways", "#worlds"], ["New Subscriber Offer", "#newsletter"],
+] as const;
+
+const footerGroups = [
+  { title: "Products", links: [["Portable Power Station", "#products"], ["Solar Panels", "#use-cases"], ["Solar Generator", "#products"], ["Solar Battery", "#why"], ["Whole Home Generator", "#why"], ["Inverter Generator", "#products"], ["Home Solar System", "#contact"], ["Power Bank", "#products"]] },
+  { title: "Support", links: [["Where to buy", "#contact"], ["FAQs", "mailto:ellenstxui@gmail.com?subject=Bossom%20FAQ"], ["Contact Us", "#contact"], ["Order Tracking", "mailto:ellenstxui@gmail.com?subject=Bossom%20Order%20Tracking"], ["Activate Warranty", "mailto:ellenstxui@gmail.com?subject=Bossom%20Warranty"], ["Fraud Alert", "mailto:ellenstxui@gmail.com?subject=Bossom%20Fraud%20Alert"]] },
+  { title: "Explore", links: [["Ecosystem", "#why"], ["Power Outages", "#use-cases"], ["Whole Home Generator", "#why"], ["Sitemap", "#top"], ["Corporate Purchase", "#contact"]] },
+  { title: "Company", links: [["Blog", "#worlds"], ["Forum", "#contact"], ["About Us", "#why"], ["User Manual", "mailto:ellenstxui@gmail.com?subject=Bossom%20User%20Manual"], ["App Download", "#contact"]] },
+  { title: "Programs", links: [["Affiliates", "#contact"], ["Bossom Credits", "#newsletter"], ["Refer a Friend", "#newsletter"], ["Trade In", "#contact"], ["Refurbished", "#products"], ["Discount Program", "#newsletter"]] },
+  { title: "Privacy & Terms", links: [["Terms of Use", "mailto:ellenstxui@gmail.com?subject=Bossom%20Terms"], ["Privacy Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Privacy"], ["Return & Refund Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Returns"], ["Warranty Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Warranty"], ["Compliance Statement", "mailto:ellenstxui@gmail.com?subject=Bossom%20Compliance"], ["Accessibility Statement", "mailto:ellenstxui@gmail.com?subject=Bossom%20Accessibility"], ["Shipping Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Shipping"], ["Payment Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Payment"], ["Data Security and Privacy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Data%20Security"]] },
+];
+
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [menu, setMenu] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [query, setQuery] = useState("");
+  const [searchMessage, setSearchMessage] = useState("");
+  const [subscribeEmail, setSubscribeEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const touchStart = useRef<number | null>(null);
   const t = copy[lang];
   const rtl = useMemo(() => ["ar", "fa", "he"].includes(lang), [lang]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setSlide(current => (current + 1) % heroSlides.length), 6500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const changeSlide = (next: number) => setSlide((next + heroSlides.length) % heroSlides.length);
+  const handleSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const term = query.trim().toLowerCase();
+    const match = [
+      { words: ["home", "backup", "house", "家庭", "备电"], id: "why" },
+      { words: ["outdoor", "camp", "travel", "rv", "户外", "露营", "房车"], id: "worlds" },
+      { words: ["solar", "panel", "太阳能"], id: "use-cases" },
+      { words: ["product", "station", "power", "产品", "电源"], id: "products" },
+      { words: ["contact", "support", "email", "联系", "服务"], id: "contact" },
+    ].find(item => item.words.some(word => term.includes(word)));
+    if (match) {
+      document.getElementById(match.id)?.scrollIntoView({ behavior: "smooth" });
+      setSearchMessage("");
+    } else {
+      setSearchMessage(term ? "Try: home backup, outdoor, solar, products or contact." : "Enter a search term.");
+    }
+  };
+
+  const handleSubscribe = (event: FormEvent) => {
+    event.preventDefault();
+    if (subscribeEmail.trim()) setSubscribed(true);
+  };
   return <main dir={rtl ? "rtl" : "ltr"}>
     <div className="announcement">Free global product consultation · Clean power for every horizon</div>
     <header className="nav-shell">
@@ -45,13 +102,19 @@ export default function Home() {
       <nav className={menu ? "nav-links open" : "nav-links"}>
         <a href="#products">{t.nav1}</a><a href="#use-cases">{t.nav2}</a><a href="#why">{t.nav3}</a><a href="#contact">{t.nav4}</a>
       </nav>
+      <form className="site-search" onSubmit={handleSearch} role="search"><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search" aria-label="Search Bossom site"/><button aria-label="Submit search">⌕</button>{searchMessage && <span>{searchMessage}</span>}</form>
       <label className="lang"><span>◉</span><select aria-label="Choose language" value={lang} onChange={e => setLang(e.target.value as Lang)}>{languages.map(([v,n]) => <option value={v} key={v}>{n}</option>)}</select></label>
     </header>
 
-    <section className="hero" id="top" style={{backgroundImage:`linear-gradient(90deg,rgba(6,14,16,.93) 0%,rgba(6,14,16,.74) 34%,rgba(6,14,16,.18) 72%),url('${imgs.hero}')`}}>
+    <section className="hero hero-carousel" id="top" aria-roledescription="carousel" aria-label="Bossom energy use cases" onTouchStart={e => { touchStart.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStart.current === null) return; const distance = e.changedTouches[0].clientX - touchStart.current; if (Math.abs(distance) > 45) changeSlide(slide + (distance < 0 ? 1 : -1)); touchStart.current = null; }}>
+      {heroSlides.map((item, index) => <div key={item.image} className={index === slide ? "hero-slide active" : "hero-slide"} aria-hidden={index !== slide} style={{backgroundImage:`linear-gradient(90deg,rgba(6,14,16,.93) 0%,rgba(6,14,16,.72) 34%,rgba(6,14,16,.12) 72%),url('${item.image}')`,backgroundPosition:item.position}}></div>)}
       <div className="hero-copy"><span className="eyebrow">{t.eyebrow}</span><h1>{t.hero}</h1><p>{t.sub}</p><div className="actions"><a className="btn primary" href="#products">{t.shop} <b>→</b></a><a className="btn glass" href="#contact">{t.talk}</a></div></div>
       <div className="hero-stats"><div><b>Outdoor</b><span>Adventure ready</span></div><div><b>Home</b><span>Backup confidence</span></div><div><b>Mobile</b><span>Power on demand</span></div></div>
+      <button className="carousel-arrow prev" onClick={() => changeSlide(slide - 1)} aria-label="Previous image">‹</button><button className="carousel-arrow next" onClick={() => changeSlide(slide + 1)} aria-label="Next image">›</button>
+      <div className="carousel-dots">{heroSlides.map((item,index) => <button key={item.image} className={index === slide ? "active" : ""} onClick={() => changeSlide(index)} aria-label={`Show ${item.label}`} aria-current={index === slide ? "true" : undefined}></button>)}</div>
     </section>
+
+    <nav className="quick-search" aria-label="Popular searches"><button onClick={() => document.querySelector('.quick-track')?.scrollBy({left:-320,behavior:'smooth'})} aria-label="Scroll popular searches left">‹</button><div className="quick-track">{quickLinks.map(([label,href]) => <a key={label} href={href}>{label}</a>)}</div><button onClick={() => document.querySelector('.quick-track')?.scrollBy({left:320,behavior:'smooth'})} aria-label="Scroll popular searches right">›</button></nav>
 
     <section className="trust"><span>POWER YOUR</span><b>HOME</b><b>JOURNEY</b><b>WORK</b><b>FREEDOM</b></section>
 
@@ -75,7 +138,7 @@ export default function Home() {
 
     <section className="statement"><span>DESIGNED AROUND YOU</span><h2>Quiet energy.<br/><i>Bold possibilities.</i></h2><p>Portable power should be simple to choose, effortless to live with and ready before you need it.</p></section>
 
-    <section className="worlds-section">
+    <section className="worlds-section" id="worlds">
       <div className="section-head"><div><span className="kicker">POWER WITHOUT BOUNDARIES</span><h2>Made for every world.</h2></div><p>Energy for long roads, remote peaks, creative work and the moments that happen far from a wall outlet.</p></div>
       <div className="worlds-grid">
         <article className="world-tile"><img src={imgs.rv} alt="Bossom portable energy for RV travel"/><div><span>ROAD LIFE</span><h3>Take home further</h3><p>Flexible energy for road trips, camp kitchens and mobile living.</p></div></article>
@@ -100,6 +163,10 @@ export default function Home() {
 
     <section className="contact" id="contact"><div className="contact-bg" style={{backgroundImage:`linear-gradient(90deg,rgba(7,18,17,.93),rgba(7,18,17,.64),rgba(7,18,17,.18)),url('${imgs.bottomVisual}')`}}><span className="kicker">GLOBAL SALES & PARTNERSHIPS</span><h2>{t.contact}</h2><p>{t.contactSub}</p><div className="actions"><a className="btn primary" href="mailto:ellenstxui@gmail.com?subject=Bossom%20Power%20Inquiry">{t.email} ↗</a><button className="btn glass" onClick={() => navigator.clipboard?.writeText("blossomstxui")}>{t.wechat}: blossomstxui</button></div><small>ellenstxui@gmail.com · WeChat APP: blossomstxui</small></div></section>
 
-    <footer><a className="brand inverse" href="#top"><span className="brand-mark">B</span>bossom</a><p>Portable energy for home, work and the world beyond.</p><div><a href="mailto:ellenstxui@gmail.com">Email</a><a href="#products">Products</a><a href="#use-cases">Use cases</a></div><small>© 2026 Bossom. Product configurations and availability are confirmed during inquiry.</small></footer>
+    <footer className="service-footer">
+      <section className="newsletter" id="newsletter"><div><h2>Get 5% Off Your First Order</h2><p>Subscribe for exclusive Bossom offers, product launches and energy updates.</p></div><form onSubmit={handleSubscribe}>{subscribed ? <strong>Thank you — you’re on the Bossom list.</strong> : <><div className="subscribe-row"><input type="email" required value={subscribeEmail} onChange={e => setSubscribeEmail(e.target.value)} placeholder="Enter your email for special deals." aria-label="Email for Bossom offers"/><button>Subscribe Now</button></div><label><input type="checkbox" required/> I agree to Bossom’s <a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Terms">Terms of Use</a> and <a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Privacy">Privacy Policy</a>.</label></>}</form><div className="social"><h2>Follow us</h2><div><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Facebook" aria-label="Facebook">f</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20X" aria-label="X">X</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Instagram" aria-label="Instagram">IG</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20YouTube" aria-label="YouTube">YT</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20TikTok" aria-label="TikTok">TT</a></div></div></section>
+      <div className="footer-services">{footerGroups.map(group => <section key={group.title}><h3>{group.title}</h3>{group.links.map(([label,href]) => <a key={label} href={href}>{label}</a>)}</section>)}</div>
+      <div className="footer-bottom"><a className="brand inverse" href="#top"><span className="brand-mark">B</span>bossom</a><p>Portable energy for home, work and the world beyond.</p><span>ellenstxui@gmail.com · WeChat APP: blossomstxui</span><small>© 2026 Bossom. Product configurations and availability are confirmed during inquiry.</small></div>
+    </footer>
   </main>
 }
