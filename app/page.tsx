@@ -54,6 +54,22 @@ const footerGroups = [
   { title: "Privacy & Terms", links: [["Terms of Use", "mailto:ellenstxui@gmail.com?subject=Bossom%20Terms"], ["Privacy Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Privacy"], ["Return & Refund Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Returns"], ["Warranty Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Warranty"], ["Compliance Statement", "mailto:ellenstxui@gmail.com?subject=Bossom%20Compliance"], ["Accessibility Statement", "mailto:ellenstxui@gmail.com?subject=Bossom%20Accessibility"], ["Shipping Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Shipping"], ["Payment Policy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Payment"], ["Data Security and Privacy", "mailto:ellenstxui@gmail.com?subject=Bossom%20Data%20Security"]] },
 ];
 
+const paymentMethods = [
+  { name: "American Express", mark: "AMEX", className: "amex" },
+  { name: "Diners Club", mark: "D◐", className: "diners" },
+  { name: "Discover", mark: "DISCOVER", className: "discover" },
+  { name: "Google Pay", mark: "G Pay", className: "gpay" },
+  { name: "Mastercard", mark: "●●", className: "mastercard" },
+  { name: "PayPal", mark: "P PayPal", className: "paypal" },
+  { name: "Shop Pay", mark: "shop Pay", className: "shoppay" },
+  { name: "Venmo", mark: "venmo", className: "venmo" },
+  { name: "Visa", mark: "VISA", className: "visa" },
+  { name: "Affirm", mark: "affirm", className: "affirm" },
+  { name: "Elo", mark: "elo", className: "elo" },
+  { name: "JCB", mark: "JCB", className: "jcb" },
+  { name: "UnionPay", mark: "UnionPay 银联", className: "unionpay" },
+];
+
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [menu, setMenu] = useState(false);
@@ -167,6 +183,7 @@ export default function Home() {
       <section className="newsletter" id="newsletter"><div><h2>Get 5% Off Your First Order</h2><p>Subscribe for exclusive Bossom offers, product launches and energy updates.</p></div><form onSubmit={handleSubscribe}>{subscribed ? <strong>Thank you — you’re on the Bossom list.</strong> : <><div className="subscribe-row"><input type="email" required value={subscribeEmail} onChange={e => setSubscribeEmail(e.target.value)} placeholder="Enter your email for special deals." aria-label="Email for Bossom offers"/><button>Subscribe Now</button></div><label><input type="checkbox" required/> I agree to Bossom’s <a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Terms">Terms of Use</a> and <a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Privacy">Privacy Policy</a>.</label></>}</form><div className="social"><h2>Follow us</h2><div><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Facebook" aria-label="Facebook">f</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20X" aria-label="X">X</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20Instagram" aria-label="Instagram">IG</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20YouTube" aria-label="YouTube">YT</a><a href="mailto:ellenstxui@gmail.com?subject=Bossom%20TikTok" aria-label="TikTok">TT</a></div></div></section>
       <div className="footer-services">{footerGroups.map(group => <section key={group.title}><h3>{group.title}</h3>{group.links.map(([label,href]) => <a key={label} href={href}>{label}</a>)}</section>)}</div>
       <div className="footer-bottom"><a className="brand inverse" href="#top"><span className="brand-mark">B</span>bossom</a><p>Portable energy for home, work and the world beyond.</p><span>ellenstxui@gmail.com · WeChat APP: blossomstxui</span><small>© 2026 Bossom. Product configurations and availability are confirmed during inquiry.</small></div>
+      <section className="payment-support" aria-labelledby="payment-title"><div><h3 id="payment-title">Secure payment support</h3><p>Choose the payment method that works for you.</p></div><div className="payment-logos">{paymentMethods.map(method => <span key={method.name} className={`payment-logo ${method.className}`} role="img" aria-label={method.name}>{method.mark}</span>)}</div></section>
     </footer>
   </main>
 }
