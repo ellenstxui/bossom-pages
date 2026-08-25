@@ -23,7 +23,7 @@ const copy = {
 
 type Lang = keyof typeof copy;
 const imgs = {
-  hero: "/images/hero-campaign.png", bottomVisual: "/images/hero-bossom.jpg", flagship: "/images/flagship-bossom.png", wild: "/images/wild-bossom-v2.png",
+  hero: "/images/hero-campaign-logo.jpg", bottomVisual: "/images/hero-bossom.jpg", flagship: "/images/flagship-bossom.png", wild: "/images/wild-bossom-v2.png",
   compact: "/images/compact-range-bossom-v2.png", camp: "/images/camp-bossom.png", night: "/images/night-bossom.png",
   home: "/images/home-bossom.png", tech: "/images/tech-bossom.jpg", studio: "/images/studio.jpg",
   commercial: "/images/commercial-bossom.png", utility: "/images/utility-bossom.jpg", field: "/images/field-bossom.png",
