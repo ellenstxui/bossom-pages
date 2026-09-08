@@ -40,6 +40,15 @@ const heroSlides = [
   { image: "/images/hero-rv-desert.png", label: "Road-trip independence", position: "center" },
 ];
 
+const portableStations = [
+  { name: "PS1000 Red", label: "1000W / 1000Wh", image: "portable-power-1.png", crop: "red", specs: [["AC output", "110V/60Hz or 220V/50Hz"], ["DC / cigarette", "13.6V / 10A"], ["USB / Type-C", "5V/2.4A, 9V/2A, 12V/1.5A · up to 100W"], ["Weight / protection", "9.8kg · IP20"], ["Size", "400 × 190 × 260mm"]] },
+  { name: "PS1280", label: "1500W / 1280Wh", image: "portable-power-1.png", crop: "graphite", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "12V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "19kg · IP20"], ["Size", "440 × 270 × 300mm"]] },
+  { name: "PS1008", label: "1000W / 1008Wh", image: "portable-power-1.png", crop: "field", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "12V / 7A"], ["USB / Type-C", "5–9V/2A · up to 60W"], ["Weight / protection", "13.2kg · IP20"], ["Size", "394 × 213 × 287mm"]] },
+  { name: "PS2016", label: "2400W / 2016Wh", image: "portable-power-1.png", crop: "orange", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "26.5kg · IP32"], ["Size", "470 × 290 × 325mm"]] },
+  { name: "PS2688", label: "3000W / 2688Wh", image: "portable-power-2.png", crop: "trolley", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "33kg · IP32"], ["Size", "470 × 335 × 415mm"]] },
+  { name: "PS5376", label: "3000W / 5376Wh", image: "portable-power-2.png", crop: "max", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "56kg · IP32"], ["Size", "470 × 335 × 545mm"]] },
+];
+
 const quickLinks = [
   ["Whole-Home Backup", "#why"], ["Hassle-Free Home Improvement", "#products"],
   ["Outdoor Comfort", "#use-cases"], ["Quick Getaways", "#worlds"], ["New Subscriber Offer", "#newsletter"],
@@ -134,11 +143,12 @@ export default function Home() {
 
     <section className="trust"><span>POWER YOUR</span><b>HOME</b><b>JOURNEY</b><b>WORK</b><b>FREEDOM</b></section>
 
-    <section className="section products" id="products"><div className="section-head"><div><span className="kicker">THE BOSSOM RANGE</span><h2>{t.featured}</h2></div><p>{t.featuredSub}</p></div>
-      <div className="product-grid">
-        <article className="product flagship"><div className="product-copy"><span className="pill">FLAGSHIP</span><h3>Bossom Atlas</h3><p>Whole-home confidence with a bold, modular form designed to move when life does.</p><a href="#contact">Request details →</a></div><img src={imgs.flagship} alt="Bossom Atlas large portable power station" /></article>
-        <article className="product"><img src={imgs.wild} alt="Bossom Wild portable power station in forest-inspired finish"/><div className="product-copy"><span className="pill">OUTDOOR</span><h3>Bossom Wild</h3><p>Compact energy with a nature-led finish for camps, cabins and remote work.</p><a href="#contact">Request details →</a></div></article>
-        <article className="product"><img src={imgs.compact} alt="Bossom compact power station collection"/><div className="product-copy"><span className="pill">EVERYDAY</span><h3>Bossom Mini</h3><p>Grab-and-go power for personal electronics, lighting and daily essentials.</p><a href="#contact">Request details →</a></div></article>
+    <section className="section products portable-products" id="products"><div className="section-head"><div><span className="kicker">PORTABLE POWER STATION</span><h2>{t.featured}</h2></div><p>Six portable power stations, from grab-and-go backup to high-capacity mobile energy.</p></div>
+      <div className="station-grid">
+        {portableStations.map(station => <article className="station-card" key={station.name}>
+          <div className={`station-image ${station.crop}`}><img src={`/images/${station.image}`} alt={`${station.name} portable power station`} /></div>
+          <div className="station-copy"><div><span className="pill">PORTABLE POWER</span><h3>{station.name}</h3></div><strong>{station.label}</strong><dl>{station.specs.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><a href="#contact">Request details →</a></div>
+        </article>)}
       </div>
     </section>
 
