@@ -9,7 +9,7 @@ const languages = [
 ] as const;
 
 const copy = {
-  en: { nav1: "Power stations", nav2: "Use cases", nav3: "Why Bossom", nav4: "Contact", eyebrow: "Portable energy, thoughtfully designed", hero: "Power what matters. Wherever life goes.", sub: "From quiet nights outdoors to confident home backup, Bossom keeps your world moving with clean, flexible energy.", shop: "Explore power", talk: "Talk to us", featured: "Built for real life", featuredSub: "A focused range for travel, work, home and beyond.", use: "One power ecosystem. Every possibility.", why: "Energy that feels effortless", contact: "Let’s build your power solution", contactSub: "Tell us what you need to run, where you use it and how long you need it powered.", email: "Email sales", wechat: "Connect on WeChat" },
+  en: { nav1: "Power stations", nav2: "Use cases", nav3: "Why Bossom", nav4: "Contact", eyebrow: "Portable energy, thoughtfully designed", hero: "Power what matters. Wherever life goes.", sub: "China's First-Tier Distributor | BOSSOM\nFrom peaceful nights in the great outdoors to reliable backup power at home, BOSSOM provides flexible, dependable energy to keep you powered through every important moment.", shop: "Explore power", talk: "Talk to us", featured: "Built for real life", featuredSub: "A focused range for travel, work, home and beyond.", use: "One power ecosystem. Every possibility.", why: "Energy that feels effortless", contact: "Let’s build your power solution", contactSub: "Tell us what you need to run, where you use it and how long you need it powered.", email: "Email sales", wechat: "Connect on WeChat" },
   zh: { nav1: "移动电源", nav2: "使用场景", nav3: "品牌优势", nav4: "联系我们", eyebrow: "便携能源，精心设计", hero: "为重要的一切供电，生活走到哪里都从容。", sub: "从静谧户外到安心家庭备电，Bossom 以清洁、灵活的能源，让生活持续向前。", shop: "探索产品", talk: "咨询我们", featured: "为真实生活而生", featuredSub: "聚焦旅行、工作、家庭与更多场景的能源产品矩阵。", use: "一套能源生态，无限使用可能", why: "让用电轻松无感", contact: "一起打造你的能源方案", contactSub: "告诉我们你要为哪些设备供电、在哪里使用，以及需要多长续航。", email: "邮件咨询", wechat: "微信联系" },
   fr: { nav1: "Stations d’énergie", nav2: "Usages", nav3: "Pourquoi Bossom", nav4: "Contact", eyebrow: "L’énergie portable, bien pensée", hero: "L’énergie essentielle, partout avec vous.", sub: "Du plein air à l’alimentation de secours, Bossom offre une énergie propre et flexible.", shop: "Découvrir", talk: "Nous contacter", featured: "Conçu pour la vraie vie", featuredSub: "Une gamme ciblée pour le voyage, le travail et la maison.", use: "Une énergie. Toutes les possibilités.", why: "L’énergie en toute simplicité", contact: "Créons votre solution", contactSub: "Dites-nous quoi alimenter, où et pendant combien de temps.", email: "E-mail", wechat: "WeChat" },
   it: { nav1: "Power station", nav2: "Utilizzi", nav3: "Perché Bossom", nav4: "Contatti", eyebrow: "Energia portatile, ben progettata", hero: "Energia per ciò che conta, ovunque.", sub: "Dall’outdoor al backup domestico, energia pulita e flessibile.", shop: "Scopri", talk: "Contattaci", featured: "Pensata per la vita reale", featuredSub: "Una gamma per viaggio, lavoro e casa.", use: "Un ecosistema. Infinite possibilità.", why: "Energia senza pensieri", contact: "Creiamo la tua soluzione", contactSub: "Dicci cosa devi alimentare, dove e per quanto tempo.", email: "Email", wechat: "WeChat" },
@@ -23,31 +23,49 @@ const copy = {
 
 type Lang = keyof typeof copy;
 const imgs = {
-  hero: "/images/hero-campaign-logo.jpg", bottomVisual: "/images/hero-bossom.jpg", flagship: "/images/flagship-bossom.png", wild: "/images/wild-bossom-v2.png",
+  hero: "/images/hero-campaign-logo.jpg", bottomVisual: "/images/contact-power-solution-v3.png", flagship: "/images/flagship-bossom.png", wild: "/images/wild-bossom-v2.png",
   compact: "/images/compact-range-bossom-v2.png", camp: "/images/camp-bossom.png", night: "/images/night-bossom.png",
-  home: "/images/home-bossom.png", tech: "/images/tech-bossom.jpg", studio: "/images/studio.jpg",
+  home: "/images/home-bossom.png", tech: "/images/energy-effortless-left-v3.png", studio: "/images/studio.jpg",
   commercial: "/images/commercial-bossom.png", utility: "/images/utility-bossom.jpg", field: "/images/field-bossom.png",
   rv: "/images/rv-bossom.png", jungle: "/images/jungle-bossom.png", workshop: "/images/night-bossom.png",
   solarRv: "/images/solar-rv-bossom.png", alpine: "/images/alpine-bossom.png", atlasBlack: "/images/flagship-bossom.png",
-  atlasNeon: "/images/atlas-neon-bossom.png", atlasRed: "/images/atlas-red-bossom.png", compactRange: "/images/compact-range-bossom-v2.png",
+  atlasNeon: "/images/performance-personality-1.png", atlasRed: "/images/performance-personality-2.png", compactRange: "/images/compact-range-bossom-v2.png",
 };
 
 const heroSlides = [
   { image: imgs.hero, label: "Outdoor freedom", position: "center" },
-  { image: "/images/hero-smart-home.png", label: "Smart home energy", position: "center" },
+  { image: "/images/hero-slide-2-v2.png", label: "Smart home energy", position: "center" },
   { image: "/images/hero-kitchen-backup.png", label: "Whole-home backup", position: "center" },
   { image: "/images/hero-ev-home.png", label: "Home and EV power", position: "center" },
   { image: "/images/hero-rv-desert.png", label: "Road-trip independence", position: "center" },
 ];
 
 const portableStations = [
-  { name: "PS1000 Red", label: "1000W / 1000Wh", image: "portable-power-1.png", crop: "red", specs: [["AC output", "110V/60Hz or 220V/50Hz"], ["DC / cigarette", "13.6V / 10A"], ["USB / Type-C", "5V/2.4A, 9V/2A, 12V/1.5A · up to 100W"], ["Weight / protection", "9.8kg · IP20"], ["Size", "400 × 190 × 260mm"]] },
-  { name: "PS1280", label: "1500W / 1280Wh", image: "portable-power-1.png", crop: "graphite", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "12V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "19kg · IP20"], ["Size", "440 × 270 × 300mm"]] },
-  { name: "PS1008", label: "1000W / 1008Wh", image: "portable-power-1.png", crop: "field", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "12V / 7A"], ["USB / Type-C", "5–9V/2A · up to 60W"], ["Weight / protection", "13.2kg · IP20"], ["Size", "394 × 213 × 287mm"]] },
-  { name: "PS2016", label: "2400W / 2016Wh", image: "portable-power-1.png", crop: "orange", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "26.5kg · IP32"], ["Size", "470 × 290 × 325mm"]] },
-  { name: "PS2688", label: "3000W / 2688Wh", image: "portable-power-2.png", crop: "trolley", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "33kg · IP32"], ["Size", "470 × 335 × 415mm"]] },
-  { name: "PS5376", label: "3000W / 5376Wh", image: "portable-power-2.png", crop: "max", specs: [["AC output", "110V/60Hz or 230V/50Hz"], ["DC / cigarette", "13.5V / 10A"], ["USB / Type-C", "5–9V/2A · up to 100W"], ["Weight / protection", "56kg · IP32"], ["Size", "470 × 335 × 545mm"]] },
+  { name: "PS1000 Red", image: "station-1000-red.png", specs: [["Rated power", "1000W"], ["Electric quantity", "1000Wh"], ["AC output", "110V/60Hz or 220V/50Hz"], ["DC output", "13.6V/10A"], ["Cigarette lighter output", "13.6V/10A"], ["USB output", "5V/2.4A; 9V/2A; 12V/1.5A"], ["Type-C", "5–20V/5A (max. 100W)"], ["Net product weight", "9.8kg"], ["Size", "400 × 190 × 260mm"], ["Class of protection", "IP20"]] },
+  { name: "PS1280", image: "station-1280.png", specs: [["Rated power", "1500W"], ["Electric quantity", "1280Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "12V/10A"], ["Cigarette lighter output", "12V/10A"], ["USB output", "5–9V/2A"], ["Type-C", "5V–15V/3A; 20V/5A (max. 100W)"], ["Net product weight", "19kg"], ["Size", "440 × 270 × 300mm"], ["Class of protection", "IP20"]] },
+  { name: "PS1008", image: "station-1008.png", specs: [["Rated power", "1000W"], ["Electric quantity", "1008Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "12V/7A"], ["Cigarette lighter output", "12V/7A"], ["USB output", "5–9V/2A"], ["Type-C", "5–9V/2A; 5–20V/3A (max. 60W)"], ["Net product weight", "13.2kg"], ["Size", "394 × 213 × 287mm"], ["Class of protection", "IP20"]] },
+  { name: "PS2016", image: "station-2016.png", specs: [["Rated power", "2400W"], ["Electric quantity", "2016Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "13.5V/10A"], ["Cigarette lighter output", "13.5V/10A"], ["USB output", "5–9V/2A"], ["Type-C", "5V–15V/3A; 20V/5A (max. 100W)"], ["Net product weight", "26.5kg"], ["Size", "470 × 290 × 325mm"], ["Class of protection", "IP32"]] },
+  { name: "PS2688", image: "station-2688.png", specs: [["Rated power", "3000W"], ["Electric quantity", "2688Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "13.5V/10A"], ["Cigarette lighter output", "13.5V/10A"], ["USB output", "5–9V/2A"], ["Type-C", "5V–15V/3A; 20V/5A (max. 100W)"], ["Net product weight", "33kg"], ["Size", "470 × 335 × 415mm"], ["Class of protection", "IP32"]] },
+  { name: "PS5376", image: "station-5376.png", specs: [["Rated power", "3000W"], ["Electric quantity", "5376Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "13.5V/10A"], ["Cigarette lighter output", "13.5V/10A"], ["USB output", "5–9V/2A"], ["Type-C", "5V–15V/3A; 20V/5A (max. 100W)"], ["Net product weight", "56kg"], ["Size", "470 × 335 × 545mm"], ["Class of protection", "IP32"]] },
+  { name: "PS145", image: "station-145.png", specs: [["Rated power", "200W"], ["Electric quantity", "145Wh"], ["AC output", "110V/60Hz or 230V/50Hz"], ["DC output", "9–12.6V/10A"], ["USB output", "5V/2A; 5V/1A"], ["Net product weight", "1.5kg"], ["Size", "198 × 108 × 126mm"], ["Class of protection", "IP20"]] },
+  { name: "PS320", image: "station-320.png", specs: [["Rated power", "300W"], ["Electric quantity", "320Wh"], ["AC output", "110V/60Hz or 220V/50Hz"], ["DC output", "12V/10A"], ["Cigarette lighter output", "12V/10A"], ["USB output", "5V/2A; 9V/2A (max. 18W)"], ["Type-C", "PD30W; PD60W"], ["Net product weight", "3.8kg"], ["Size", "255 × 180 × 206mm"], ["Class of protection", "IP20"]] },
+  { name: "PS520", image: "station-520.png", specs: [["Rated power", "600W"], ["Electric quantity", "520Wh"], ["AC output", "110V/60Hz or 220V/50Hz"], ["DC output", "13.5V/6A"], ["Cigarette lighter output", "13.5V/10A"], ["USB output", "5–12V/2A (max. 24W)"], ["Type-C", "5–20V/3A (max. 60W)"], ["Net product weight", "5.9kg"], ["Size", "288 × 189 × 166mm"], ["Class of protection", "IP20"]] },];
+
+const perfectFitProducts = [
+  { category: "SWAPPABLE BATTERY", name: "48V20Ah", image: "battery-48v20ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "20Ah"], ["Operating voltage range", "35.75V–54.6V"], ["Standard charging current", "5A"], ["Standard discharge current", "15A"], ["Operating temperature", "-20°C–60°C"], ["Size", "160 × 160 × 210mm"], ["Customization", "Available to customer needs"]] },
+  { category: "SWAPPABLE BATTERY", name: "48V30Ah", image: "battery-48v30ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "30Ah"], ["Operating voltage range", "35.75V–54.6V"], ["Standard charging current", "5A"], ["Standard discharge current", "20A"], ["Operating temperature", "-20°C–60°C"], ["Size", "160 × 180 × 280mm"], ["Customization", "Available to customer needs"]] },
+  { category: "SWAPPABLE BATTERY", name: "60V30Ah", image: "battery-60v30ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "30Ah"], ["Operating voltage range", "46.75V–71.4V"], ["Standard charging current", "10A"], ["Standard discharge current", "30A"], ["Operating temperature", "-20°C–60°C"], ["Size", "190 × 160 × 320mm"], ["Customization", "Available to customer needs"]] },
+  { category: "SWAPPABLE BATTERY", name: "60V40Ah", image: "battery-60v40ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "40Ah"], ["Operating voltage range", "46.75V–71.4V"], ["Standard charging current", "10A"], ["Standard discharge current", "40A"], ["Operating temperature", "-20°C–60°C"], ["Size", "215 × 165 × 320mm"], ["Customization", "Available to customer needs"]] },
+  { category: "POWER BATTERY", name: "72V100Ah", image: "battery-72v100ah.png", specs: [["Cell type", "Lithium iron phosphate"], ["Nominal capacity", "100Ah"], ["Operating voltage range", "57.5V–82.8V"], ["Standard charging current", "20A"], ["Standard discharge current", "50A"], ["Operating temperature", "-20°C–60°C"], ["Size", "300 × 360 × 250mm"], ["Customization", "Available to customer needs"]] },
+  { category: "POWER BATTERY", name: "72V120Ah", image: "battery-72v120ah.png", specs: [["Cell type", "Lithium iron phosphate"], ["Nominal capacity", "120Ah"], ["Operating voltage range", "57.5V–82.8V"], ["Standard charging current", "20A"], ["Standard discharge current", "50A"], ["Operating temperature", "-20°C–60°C"], ["Size", "580 × 215 × 165mm"], ["Customization", "Available to customer needs"]] },
+  { category: "STARTING POWER SUPPLY", name: "Truck 24V Starting Power", image: "truck-starting-24v.png", specs: [["Specifications", "24V20Ah / 24V30Ah / 24V40Ah"], ["Nominal voltage", "25.6V"], ["Class of protection", "IP67"], ["SOC operating range", "35%–100%"], ["Operating temperature range", "-40°C–70°C"], ["Charging reception at -18°C", "≥70%"], ["Charging reception at -29°C", "≥60%"], ["-18°C cold start", "500A / 500A / 900A"], ["-29°C cold start", "300A"], ["Cycle life", "≥3000 times"]] },
+  { category: "TRUCK POWER", name: "Stationary Integrated Power Supply", image: "truck-stationary-integrated.png", specs: [["Specifications", "24V150Ah / 24V180Ah / 24V200Ah"], ["Weight", "53kg / 63kg / 70kg"], ["Electric quantity", "3.6kWh / 4.32kWh / 4.8kWh"], ["Maximum continuous current", "150A / 180A / 200A"], ["-18°C starting current", "1000A / 1100A / 1100A"], ["-29°C starting current", "900A"], ["Maximum starting current", "1000A / 1100A / 1100A"], ["Cycle life", "≥3000 times"]] },
+  { category: "GOLF CART BATTERY", name: "Integrated Series", image: "golf-cart-integrated.png", specs: [["Specifications", "36V56Ah / 36V80Ah / 48V105Ah"], ["Nominal voltage", "38.4V / 38.4V / 51.2V"], ["Capacity", "56Ah / 80Ah / 105Ah"], ["Energy storage capacity", "2.15kWh / 3.07kWh / 5.37kWh"], ["Size", "385 × 338 × 245mm / 385 × 338 × 245mm / 454 × 334 × 232mm"], ["Weight", "27.5kg / 31kg / 43.5kg"], ["Full battery range", "25–32km / 38–50km / 65–80km"]] },
+  { category: "GOLF CART BATTERY", name: "Monocoque Series", image: "golf-cart-monocoque.png", specs: [["Specifications", "24V50Ah / 36V30Ah / 48V30Ah"], ["Nominal voltage", "25.6V / 38.4V / 51.2V"], ["Capacity", "50Ah / 30Ah / 30Ah"], ["Size", "260 × 180 × 278mm"], ["Weight", "12.8kg / 13.6kg / 16.8kg"], ["Stored energy", "1.28kWh / 1.152kWh / 1.536kWh"]] },
+  { category: "LOW-SPEED CAR BATTERY", name: "72V50Ah", image: "low-speed-car-72v50ah.png", specs: [["Electric quantity", "3680Wh"], ["Operating temperature", "-40°C–70°C"], ["Charge operating temperature", "0°C–45°C"], ["Continuous / maximum charging current", "25A / 50A"], ["Continuous / maximum discharge current (<180s)", "50A / 100A"], ["CAN communication", "Communicates with the meter and charger"], ["Class of protection", "IP67"], ["Cooling mode", "Natural cooling"]] },
+  { category: "HEAVY DUTY TRUCK BATTERY", name: "73.6V 554Ah", image: "heavy-duty-truck-battery.png", specs: [["Nominal voltage", "73.6V"], ["Rated capacity", "554Ah"], ["Cell group mode", "23S2P"], ["Voltage range", "62.1V–82.8V"], ["Maximum continuous discharge current", "200A"], ["Maximum charging current", "75A"], ["Waterproof class", "IP55"], ["Operating temperature range", "Charging: -20°C–55°C; discharging: 0°C–50°C"], ["Storage temperature range", "-20°C–55°C"], ["Storage ambient humidity", "25%–80%"]] },
 ];
+
 
 const quickLinks = [
   ["Whole-Home Backup", "#why"], ["Hassle-Free Home Improvement", "#products"],
@@ -143,26 +161,49 @@ export default function Home() {
 
     <section className="trust"><span>POWER YOUR</span><b>HOME</b><b>JOURNEY</b><b>WORK</b><b>FREEDOM</b></section>
 
-    <section className="section products portable-products" id="products"><div className="section-head"><div><span className="kicker">PORTABLE POWER STATION</span><h2>{t.featured}</h2></div><p>Six portable power stations, from grab-and-go backup to high-capacity mobile energy.</p></div>
-      <div className="station-grid">
-        {portableStations.map(station => <article className="station-card" key={station.name}>
-          <div className={`station-image ${station.crop}`}><img src={`/images/${station.image}`} alt={`${station.name} portable power station`} /></div>
-          <div className="station-copy"><div><span className="pill">PORTABLE POWER</span><h3>{station.name}</h3></div><strong>{station.label}</strong><dl>{station.specs.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><a href="#contact">Request details →</a></div>
+    <section className="section products portable-products" id="products"><div className="section-head"><div><span className="kicker">PORTABLE POWER STATION</span><h2>{t.featured}</h2></div><p>Each model below includes its full product image and complete technical specifications.</p></div>
+      <div className="product-spec-grid">
+        {portableStations.map(station => <article className="product-spec-card" key={station.name}><div className="product-spec-image"><img src={`/images/${station.image}`} alt={`${station.name} portable power station`} /></div><div className="product-spec-copy"><span className="pill">PORTABLE POWER</span><h3>{station.name}</h3><dl>{station.specs.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><a href="#contact">Request details →</a></div></article>)}
+      </div>
+    </section>
+
+    <section className="fit-catalog-section">
+      <div className="fit-catalog-head"><span className="kicker">POWER BATTERY COLLECTION</span><h2>Find your<br/><i>perfect fit.</i></h2><p>Purpose-built battery systems for swapping, starting, commercial vehicles, golf carts and low-speed mobility.</p></div>
+      <div className="fit-catalog-grid">
+        {perfectFitProducts.map(product => <article className="fit-product-card" key={product.name}>
+          <div className="fit-product-image"><img src={`/images/${product.image}`} alt={`${product.name} battery product`} /></div>
+          <div className="fit-product-copy"><span>{product.category}</span><h3>{product.name}</h3><dl>{product.specs.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><a href="#contact">Request details →</a></div>
         </article>)}
       </div>
     </section>
 
-    <section className="collection-section">
-      <div className="collection-intro"><span className="kicker">MORE WAYS TO POWER</span><h2>Find your<br/><i>perfect fit.</i></h2><p>From a compact everyday companion to a high-output mobile hub, the Bossom family scales with your ambition.</p></div>
-      <div className="collection-grid">
-        <article className="collection-card collection-wide"><img src={imgs.atlasBlack} alt="Bossom Atlas high-output wheeled power station"/><div><span>HIGH OUTPUT</span><h3>Atlas Pro</h3><p>Large-format mobile energy for demanding equipment and extended backup.</p></div></article>
-        <article className="collection-card"><img src={imgs.compactRange} alt="Compact Bossom portable power range"/><div><span>COMPACT SERIES</span><h3>Power, your size</h3></div></article>
-        <article className="collection-card"><img src={imgs.utility} alt="Compact outdoor mobile power supply"/><div><span>ESSENTIAL</span><h3>Utility Core</h3></div></article>
-        <article className="collection-card collection-bright"><img src={imgs.commercial} alt="Commercial charging and energy cabinet"/><div><span>COMMERCIAL</span><h3>Fleet & facility energy</h3></div></article>
-      </div>
-    </section>
 
-    <section className="statement"><span>DESIGNED AROUND YOU</span><h2>Quiet energy.<br/><i>Bold possibilities.</i></h2><p>Portable power should be simple to choose, effortless to live with and ready before you need it.</p></section>
+      {/* POWER WEEK HOT PICKS */}
+      <section className="power-week-section" aria-labelledby="power-week-title">
+        <div className="power-week-head">
+          <div><span className="power-week-kicker">LIMITED-TIME POWER PICKS</span><h2 id="power-week-title">Power Week <i>Hot Picks.</i></h2></div>
+          <p>Eight versatile energy systems selected for home backup, outdoor living and life on the road.</p>
+        </div>
+        <div className="power-week-grid">
+          {[
+            { name: 'Elite 300 + 350W', tag: 'SOLAR KIT', spec: '2,400W · 3,014Wh · 350W Solar', price: '$1,499', was: '$1,649', save: 'SAVE $150', image: '/assets/power-week/elite-300-350w-lifestyle-v2.png', link: 'https://www.bluettipower.com/pages/power-week' },
+            { name: 'Elite 300', tag: 'BEST SELLER', spec: '2,400W · 3,014Wh · LiFePO₄', price: '$1,099', was: '$1,199', save: 'SAVE $100', image: 'https://checkout.bluettipower.com/cdn/shop/files/48309260058843-1.webp?v=1775610609&width=1280', link: 'https://www.bluettipower.com/pages/power-week' },
+            { name: 'FridgePower', tag: 'MOBILE BACKUP', spec: 'Phone-thin · Expandable to 4kWh', price: '$899', was: '$949', save: 'SAVE $50', image: 'https://checkout.bluettipower.com/cdn/shop/files/48862781210843-new.webp?v=1784533934&width=1280', link: 'https://www.bluettipower.com/pages/power-week' },
+            { name: 'Apex 300 + B300K', tag: 'HOME BACKUP', spec: '3,840W · 5,529.6Wh · LiFePO₄', price: '$2,599', was: '$2,799', save: 'SAVE $200', image: 'https://checkout.bluettipower.com/cdn/shop/files/47351725687003.webp?v=1766649808&width=1280', link: 'https://www.bluettipower.com/pages/power-week' },
+            { name: 'Apex 300', tag: 'VERSATILE POWER', spec: '3,840W · 2,764.8Wh · LiFePO₄', price: '$1,499', was: '$1,699', save: 'SAVE $200', image: 'https://checkout.bluettipower.com/cdn/shop/files/47351562174683-2.webp?v=1772683178&width=1280', link: 'https://www.bluettipower.com/pages/power-week' },
+            { name: 'Elite 400', tag: 'ROLLING POWER', spec: '2,600W · 3,840Wh · 1–3 Days', price: '$1,399', was: '$1,799', save: 'SAVE $400', image: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Elite_400_ELite_10_1x_1.webp?crop=center&height=1125&v=1782549684&width=1125', link: 'https://www.bluettipower.com/products/elite-400-portable-power-station/' },
+            { name: 'Apex 300 + B300K + 2 × 350W', tag: 'SOLAR BACKUP', spec: '3,840W · 5,529.6Wh · 700W Solar', price: '$3,998', was: '', save: 'SOLAR KIT', image: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Apex_300_B300K_2_350W_PV350_8x_d72fa150-2239-486a-8fdb-410710893c22.webp?crop=center&height=1000&v=1784779612&width=1000', link: 'https://www.bluettipower.com/products/apex-300-2-b300k' },
+            { name: '10kWh RV Kit', tag: 'FULL-TIME RV', spec: '5,000W · 10.24kWh · Smart Control', price: '$5,499', was: '$5,999', save: 'SAVE $500', image: 'https://checkout.bluettipower.com/cdn/shop/files/RV5_2xB4810_Epanel_Epad_1x_51d61fc8-7ea1-4b5b-90c0-7c83d455d105.webp?v=1770617722&width=1200', link: 'https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad' },
+          ].map((product, index) => (
+            <article className="power-week-card" key={product.name}>
+              <div className="power-week-visual"><span className="power-week-number">{String(index + 1).padStart(2, '0')}</span><span className="power-week-save">{product.save}</span><img src={product.image} alt={product.name} loading="lazy" /></div>
+              <div className="power-week-copy"><span>{product.tag}</span><h3>{product.name}</h3><p>{product.spec}</p><div className="power-week-price"><strong>{product.price}</strong>{product.was && <del>{product.was}</del>}</div><span className="power-week-view">VIEW PRODUCT</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="statement"><span>DESIGNED AROUND YOU</span><h2>Quiet energy.<br/><i>Bold possibilities.</i></h2><p>Portable power should be simple to choose, effortless to live with and ready before you need it.</p></section>
 
     <section className="worlds-section" id="worlds">
       <div className="section-head"><div><span className="kicker">POWER WITHOUT BOUNDARIES</span><h2>Made for every world.</h2></div><p>Energy for long roads, remote peaks, creative work and the moments that happen far from a wall outlet.</p></div>
@@ -178,7 +219,7 @@ export default function Home() {
 
     <section className="colorways">
       <div className="colorways-copy"><span className="kicker">ATLAS SIGNATURE</span><h2>Performance with personality.</h2><p>Three distinctive visual treatments turn serious mobile energy into a design statement.</p><a href="#contact">Discuss custom configurations →</a></div>
-      <div className="colorway-gallery"><figure><img src={imgs.atlasNeon} alt="Bossom Atlas with blue and violet illuminated accents"/><figcaption>Electric Night</figcaption></figure><figure><img src={imgs.atlasRed} alt="Bossom Atlas with red illuminated accents"/><figcaption>Signal Red</figcaption></figure></div>
+      <div className="colorway-gallery"><figure><img src={imgs.atlasNeon} alt="Bossom portable power station with digital display and carry handle"/><figcaption>Portable Power</figcaption></figure><figure><img src={imgs.atlasRed} alt="Bossom portable power station with multiple AC and USB outputs"/><figcaption>Versatile Output</figcaption></figure></div>
     </section>
 
     <section className="use-section" id="use-cases"><div className="section-head light"><div><span className="kicker">FROM SUNRISE TO AFTER DARK</span><h2>{t.use}</h2></div><p>One adaptable range, shaped for the places life takes you.</p></div>
