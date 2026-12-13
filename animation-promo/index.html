@@ -6,15 +6,15 @@
 <title>Bossom Energy Motion</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#edf7fa}
-#stage{position:relative;width:1323px;height:567px;transform-origin:top left;overflow:hidden}
-#base{position:absolute;inset:0;width:1323px;height:567px;object-fit:cover}
-#motion{position:absolute;inset:0;width:1323px;height:567px;pointer-events:none}
+#stage{position:relative;width:2304px;height:992px;transform-origin:top left;overflow:hidden}
+#base{position:absolute;inset:0;width:2304px;height:992px;object-fit:cover}
+#motion{position:absolute;inset:0;width:2304px;height:992px;pointer-events:none}
 .flow{fill:none;stroke-linecap:round;stroke-dasharray:2 28;animation:flow 1.15s linear infinite}
 .flow.f2{animation-duration:1.55s;animation-delay:-.35s}
 .flow.f3{animation-duration:.9s;animation-delay:-.55s}
 @keyframes flow{to{stroke-dashoffset:-120}}
 .glow{fill:none;stroke-linecap:round;stroke-dasharray:10 60;animation:flow 1.7s linear infinite;filter:url(#blur)}
-@media(max-width:1323px){#stage{transform:scale(calc(100vw / 1323));transform-origin:top left}}
+@media(max-width:2304px){#stage{transform:scale(calc(100vw / 2304));transform-origin:top left}}
 </style>
 </head>
 <body>
@@ -39,7 +39,3 @@ window.__timelines['bossom-motion'] = {duration:5};
 </script>
 </body>
 </html>
-
-
-
-
