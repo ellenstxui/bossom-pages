@@ -2061,6 +2061,19 @@ const portableStations = [
   { name: "PS320", price: 140, image: "station-320.png", specs: [["Rated power", "300W"], ["Electric quantity", "320Wh"], ["AC output", "110V/60Hz or 220V/50Hz"], ["DC output", "12V/10A"], ["Cigarette lighter output", "12V/10A"], ["USB output", "5V/2A; 9V/2A (max. 18W)"], ["Type-C", "PD30W; PD60W"], ["Net product weight", "3.8kg"], ["Size", "255 × 180 × 206mm"], ["Class of protection", "IP20"]] },
   { name: "PS520", price: 228, image: "station-520.png", specs: [["Rated power", "600W"], ["Electric quantity", "520Wh"], ["AC output", "110V/60Hz or 220V/50Hz"], ["DC output", "13.5V/6A"], ["Cigarette lighter output", "13.5V/10A"], ["USB output", "5–12V/2A (max. 24W)"], ["Type-C", "5–20V/3A (max. 60W)"], ["Net product weight", "5.9kg"], ["Size", "288 × 189 × 166mm"], ["Class of protection", "IP20"]] },];
 
+const gfCatalogDisplay = (() => {
+  const display = gfCatalog.slice();
+  const c10 = display.findIndex(([series]) => series === "C10 Series");
+  const c09 = display.findIndex(([series]) => series === "C09 Series");
+  const commercial = display.findIndex(([series]) => series === "Commercial & Industrial Storage");
+  const residential = display.findIndex(([series]) => series === "Residential Energy Storage");
+  if (c10 >= 0 && c09 >= 0 && commercial >= 0 && residential >= 0) {
+    [display[c10], display[commercial]] = [display[commercial], display[c10]];
+    [display[c09], display[residential]] = [display[residential], display[c09]];
+  }
+  return display;
+})();
+
 const perfectFitProducts = [
   { category: "SWAPPABLE BATTERY", name: "48V20Ah", image: "battery-48v20ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "20Ah"], ["Operating voltage range", "35.75V–54.6V"], ["Standard charging current", "5A"], ["Standard discharge current", "15A"], ["Operating temperature", "-20°C–60°C"], ["Size", "160 × 160 × 210mm"], ["Customization", "Available to customer needs"]] },
   { category: "SWAPPABLE BATTERY", name: "48V30Ah", image: "battery-48v30ah.png", specs: [["Cell type", "Ternary / lithium iron phosphate"], ["Nominal capacity", "30Ah"], ["Operating voltage range", "35.75V–54.6V"], ["Standard charging current", "5A"], ["Standard discharge current", "20A"], ["Operating temperature", "-20°C–60°C"], ["Size", "160 × 180 × 280mm"], ["Customization", "Available to customer needs"]] },
@@ -2112,13 +2125,16 @@ const catalogEntries = [
   ...perfectFitProducts.map(product => ({ ...product, price: null, section: "perfect-fit" })),
 ];
 
+function productAnchor(section: string, name: string) {
+  return `${section}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
 function productUrl(section: string, name: string) {
-  return "/?product=" + encodeURIComponent(section + ":" + name);
+  return "/?product=" + encodeURIComponent(section + ":" + name) + "&return=" + encodeURIComponent(productAnchor(section, name));
 }
 
-function CatalogProduct({ product }: { product: (typeof catalogEntries)[number] }) {
+function CatalogProduct({ product, onBack }: { product: (typeof catalogEntries)[number]; onBack: () => void }) {
   return <main className="catalog-detail">
-    <a href={"/#" + product.section}>Back to product collection</a>
+    <a href={"/#" + product.section} onClick={event => { event.preventDefault(); onBack(); }}>Back to product collection</a>
     <div className="catalog-detail-hero">
       <img src={`/images/${product.image}`} alt={product.name} />
       <div><span className="pill">{product.category}</span><h1>{product.name}</h1>
@@ -2178,7 +2194,18 @@ export default function Home() {
     if (subscribeEmail.trim()) setSubscribed(true);
   };
   const catalogEntry = catalogEntries.find(product => product.section + ":" + product.name === catalogKey);
-  if (catalogEntry) return <CatalogProduct product={catalogEntry} />;
+  const openCatalogProduct = (event: React.MouseEvent<HTMLAnchorElement>, section: string, name: string) => {
+    event.preventDefault();
+    window.history.pushState({}, "", productUrl(section, name));
+    setCatalogKey(section + ":" + name);
+  };
+  const returnToCollection = () => {
+    const target = new URLSearchParams(window.location.search).get("return") || catalogEntry?.section || "products";
+    setCatalogKey(null);
+    window.history.pushState({}, "", "/#" + target);
+    window.requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: "instant", block: "start" }));
+  };
+  if (catalogEntry) return <CatalogProduct product={catalogEntry} onBack={returnToCollection} />;
 
   return <main dir={rtl ? "rtl" : "ltr"}>
     <div className="announcement">Free global product consultation · Clean power for every horizon</div>
@@ -2207,8 +2234,8 @@ export default function Home() {
     <section className="section products portable-products" id="products"><div className="section-head"><div><span className="kicker">PORTABLE POWER STATION</span><h2>{t.featured}</h2></div><p>Choose a model to view its technical specifications.</p></div>
       <figure className="product-banner"><img src="/images/outdoor-drone-banner.jpg" alt="Outdoor power in desert and mountain environments" loading="lazy" /><figcaption>Portable power for every adventure</figcaption></figure>
       <div className="product-spec-grid">
-        {portableStations.map(product => <article className="product-spec-card" key={product.name}>
-          <a className="catalog-card-link" href={productUrl("products", product.name)}>
+        {portableStations.map(product => <article className="product-spec-card" id={productAnchor("products", product.name)} key={product.name}>
+          <a className="catalog-card-link" href={productUrl("products", product.name)} onClick={event => openCatalogProduct(event, "products", product.name)}>
             <div className="product-spec-image"><img src={`/images/${product.image}`} alt="" loading="lazy" /></div>
             <div className="product-spec-copy"><span className="pill">PORTABLE POWER</span><h3>{product.name}</h3><p><strong>${product.price.toLocaleString("en-US")}</strong></p><span className="catalog-card-action">View specifications</span></div>
           </a>
@@ -2225,8 +2252,8 @@ export default function Home() {
       <div className="fit-catalog-head"><span className="kicker">POWER BATTERY COLLECTION</span><h2>Find your<br/><i>perfect fit.</i></h2><p>Purpose-built battery systems for swapping, starting, commercial vehicles, golf carts and low-speed mobility.</p></div>
       <div className="fit-animation"><video autoPlay muted loop playsInline preload="metadata" aria-label="Battery products in use"><source src="/images/perfect-fit-animation.mp4" type="video/mp4" /></video></div>
       <div className="fit-catalog-grid">
-        {perfectFitProducts.map(product => <article className="fit-product-card" key={product.name}>
-          <a className="catalog-card-link" href={productUrl("perfect-fit", product.name)}>
+        {perfectFitProducts.map(product => <article className="fit-product-card" id={productAnchor("perfect-fit", product.name)} key={product.name}>
+          <a className="catalog-card-link" href={productUrl("perfect-fit", product.name)} onClick={event => openCatalogProduct(event, "perfect-fit", product.name)}>
             <div className="fit-product-image"><img src={`/images/${product.image}`} alt="" loading="lazy" /></div>
             <div className="fit-product-copy"><span className="pill">{product.category}</span><h3>{product.name}</h3><span className="catalog-card-action">View specifications</span></div>
           </a>
@@ -2239,7 +2266,7 @@ export default function Home() {
         <div className="gf-heading"><h2 id="gf-title">Battery &amp; Energy Storage Catalog</h2><p>Select a series to view its models and technical specifications.</p></div>
         <div className="energy-storage-banner"><video autoPlay muted loop playsInline preload="metadata" aria-label="Battery and energy storage animation"><source src="/images/energy-storage-animation.mp4" type="video/mp4" /></video></div>
         <div className="gf-series-grid">
-          {gfCatalog.map(([series, models]) => (
+          {gfCatalogDisplay.map(([series, models]) => (
             <details className="gf-series" key={series}>
               <summary>
                 <img src={models[0].image} alt="" loading="lazy" />
