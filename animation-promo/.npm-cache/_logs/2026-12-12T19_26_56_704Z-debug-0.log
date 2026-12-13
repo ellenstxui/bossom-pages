@@ -1,0 +1,179 @@
+0 verbose cli D:\NODE\node.exe D:\NODE\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.11.0
+2 info using node@v24.14.1
+3 silly config load:file:D:\NODE\node_modules\npm\npmrc
+4 silly config load:file:D:\C盘的文档\bossom独立站\.npmrc
+5 silly config load:file:C:\Users\Ellen\.npmrc
+6 silly config load:file:C:\Users\Ellen\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm exec hyperframes render -o animation.mp4
+8 verbose argv "exec" "--" "hyperframes" "render" "-o" "animation.mp4"
+9 verbose logfile logs-max:10 dir:D:\C盘的文档\bossom独立站\animation-promo\.npm-cache\_logs\2026-12-12T19_26_56_704Z-
+10 verbose logfile D:\C盘的文档\bossom独立站\animation-promo\.npm-cache\_logs\2026-12-12T19_26_56_704Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+14 http fetch GET 200 https://registry.npmjs.org/hyperframes 1737ms (cache updated)
+15 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+16 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+17 warn exec The following package was not found and will be installed: hyperframes@0.10.39
+18 silly idealTree buildDeps
+19 silly fetch manifest hyperframes@0.10.39
+20 silly packumentCache full:https://registry.npmjs.org/hyperframes cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/hyperframes 572ms (cache updated)
+22 silly packumentCache full:https://registry.npmjs.org/hyperframes set size:undefined disposed:false
+23 silly placeDep ROOT hyperframes@0.10.39 REPLACE for:  want: 0.10.39
+24 silly reify mark retired [
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\hyperframes',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes.cmd',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes.ps1',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts.cmd',
+24 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts.ps1'
+24 silly reify ]
+25 silly reify moves {
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\hyperframes': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.hyperframes-8k9IeErR',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes-WptMEqNd',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes.cmd': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes.cmd-RWRVlFNI',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes.ps1': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes.ps1-exUnAxp2',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes-localize-fonts-OZLYD1gC',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts.cmd': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes-localize-fonts.cmd-OjMpMCJQ',
+25 silly reify   'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\hyperframes-localize-fonts.ps1': 'D:\\C盘的文档\\bossom独立站\\animation-promo\\.npm-cache\\_npx\\702923228c2ce1e6\\node_modules\\.bin\\.hyperframes-localize-fonts.ps1-4hXo1jlf'
+25 silly reify }
+26 silly audit bulk request {
+26 silly audit   '@emnapi/runtime': [ '1.11.3' ],
+26 silly audit   '@esbuild/aix-ppc64': [ '0.28.2' ],
+26 silly audit   '@esbuild/android-arm': [ '0.28.2' ],
+26 silly audit   '@esbuild/android-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/android-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/darwin-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/darwin-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/freebsd-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/freebsd-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-arm': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-ia32': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-loong64': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-mips64el': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-ppc64': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-riscv64': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-s390x': [ '0.28.2' ],
+26 silly audit   '@esbuild/linux-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/netbsd-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/netbsd-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/openbsd-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/openbsd-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/openharmony-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/sunos-x64': [ '0.28.2' ],
+26 silly audit   '@esbuild/win32-arm64': [ '0.28.2' ],
+26 silly audit   '@esbuild/win32-ia32': [ '0.28.2' ],
+26 silly audit   '@esbuild/win32-x64': [ '0.28.2' ],
+26 silly audit   '@hono/node-server': [ '2.1.11' ],
+26 silly audit   '@img/colour': [ '1.1.0' ],
+26 silly audit   '@img/sharp-darwin-arm64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-darwin-x64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-freebsd-wasm32': [ '0.35.6' ],
+26 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-arm': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-ppc64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-riscv64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linux-x64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.3.5' ],
+26 silly audit   '@img/sharp-linux-arm': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linux-arm64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linux-ppc64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linux-riscv64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linux-s390x': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linux-x64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-linuxmusl-x64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-wasm32': [ '0.35.6' ],
+26 silly audit   '@img/sharp-webcontainers-wasm32': [ '0.35.6' ],
+26 silly audit   '@img/sharp-win32-arm64': [ '0.35.6' ],
+26 silly audit   '@img/sharp-win32-ia32': [ '0.35.6' ],
+26 silly audit   '@img/sharp-win32-x64': [ '0.35.6' ],
+26 silly audit   '@puppeteer/browsers': [ '3.3.2', '3.3.0' ],
+26 silly audit   '@swc/helpers': [ '0.5.24' ],
+26 silly audit   acorn: [ '8.19.2' ],
+26 silly audit   'adm-zip': [ '0.6.1' ],
+26 silly audit   'ansi-regex': [ '6.6.0' ],
+26 silly audit   'ansi-styles': [ '6.2.3' ],
+26 silly audit   'base64-js': [ '1.5.1' ],
+26 silly audit   brotli: [ '1.3.3' ],
+26 silly audit   'bundle-name': [ '4.1.1' ],
+26 silly audit   'chromium-bidi': [ '157.0.8090-0' ],
+26 silly audit   citty: [ '0.2.2' ],
+26 silly audit   cliui: [ '9.0.1' ],
+26 silly audit   'string-width': [ '7.2.0', '8.3.0' ],
+26 silly audit   clone: [ '2.1.2' ],
+26 silly audit   'compare-versions': [ '6.1.1' ],
+26 silly audit   'css-tree': [ '3.2.1' ],
+26 silly audit   debug: [ '4.4.3' ],
+26 silly audit   'default-browser': [ '5.5.1' ],
+26 silly audit   'default-browser-id': [ '5.0.1' ],
+26 silly audit   'define-lazy-prop': [ '3.0.0' ],
+26 silly audit   'detect-libc': [ '2.1.2' ],
+26 silly audit   'devtools-protocol': [ '0.0.1724436' ],
+26 silly audit   dfa: [ '1.2.0' ],
+26 silly audit   'emoji-regex': [ '10.6.0' ],
+26 silly audit   esbuild: [ '0.28.2' ],
+26 silly audit   escalade: [ '3.2.0' ],
+26 silly audit   'fast-deep-equal': [ '3.1.3' ],
+26 silly audit   fontkit: [ '2.0.4' ],
+26 silly audit   'get-caller-file': [ '2.0.5' ],
+26 silly audit   'get-east-asian-width': [ '1.7.0' ],
+26 silly audit   giget: [ '3.3.1' ],
+26 silly audit   hono: [ '4.13.24' ],
+26 silly audit   ignore: [ '5.3.2' ],
+26 silly audit   'is-docker': [ '3.0.0' ],
+26 silly audit   'is-inside-container': [ '1.0.0' ],
+26 silly audit   'is-wsl': [ '3.1.1' ],
+26 silly audit   'mdn-data': [ '2.27.1' ],
+26 silly audit   mitt: [ '3.0.1' ],
+26 silly audit   'modern-tar': [ '0.8.7' ],
+26 silly audit   ms: [ '2.1.3' ],
+26 silly audit   nanoid: [ '3.3.20' ],
+26 silly audit   open: [ '10.2.0' ],
+26 silly audit   pako: [ '0.2.9' ],
+26 silly audit   pend: [ '1.2.0' ],
+26 silly audit   picocolors: [ '1.1.1' ],
+26 silly audit   postcss: [ '8.5.34' ],
+26 silly audit   'puppeteer-core': [ '25.19.0' ],
+26 silly audit   restructure: [ '3.0.2' ],
+26 silly audit   'run-applescript': [ '7.1.0' ],
+26 silly audit   semver: [ '7.8.6' ],
+26 silly audit   sharp: [ '0.35.6' ],
+26 silly audit   'source-map-js': [ '1.3.0' ],
+26 silly audit   'strip-ansi': [ '7.2.0' ],
+26 silly audit   'tiny-inflate': [ '1.0.3' ],
+26 silly audit   tslib: [ '2.9.1' ],
+26 silly audit   'typed-query-selector': [ '2.12.4' ],
+26 silly audit   undici: [ '8.13.0' ],
+26 silly audit   'unicode-properties': [ '1.4.1' ],
+26 silly audit   'unicode-trie': [ '2.0.0' ],
+26 silly audit   'webdriver-bidi-protocol': [ '1.0.2' ],
+26 silly audit   'wrap-ansi': [ '9.0.2' ],
+26 silly audit   ws: [ '8.23.2' ],
+26 silly audit   'wsl-utils': [ '0.1.0' ],
+26 silly audit   y18n: [ '5.0.8' ],
+26 silly audit   yargs: [ '18.2.1' ],
+26 silly audit   'yargs-parser': [ '22.0.0' ],
+26 silly audit   yauzl: [ '3.4.0' ],
+26 silly audit   zod: [ '4.6.7' ],
+26 silly audit   hyperframes: [ '0.10.39' ]
+26 silly audit }
+27 http cache hyperframes@https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.39.tgz 1ms (cache hit)
+28 silly tarball no local data for hyperframes@https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.39.tgz. Extracting by manifest.
+29 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 326ms
+30 silly audit report {}
+31 http fetch GET 200 https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.39.tgz 34892ms (cache miss)
+32 verbose cwd D:\C盘的文档\bossom独立站\animation-promo
+33 verbose os Windows_NT 10.0.19045
+34 verbose node v24.14.1
+35 verbose npm  v11.11.0
+36 verbose exit 1
+37 verbose code 1

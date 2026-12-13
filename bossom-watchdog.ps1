@@ -1,0 +1,1 @@
+﻿$p='D:\C盘的文档\bossom独立站';while($true){if(-not (Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)){Start-Process "$env:SystemRoot\System32\cmd.exe" -ArgumentList '/c npm.cmd run dev' -WorkingDirectory $p -WindowStyle Hidden;Start-Sleep 15}else{Start-Sleep 10}}

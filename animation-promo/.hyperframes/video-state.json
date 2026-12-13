@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "historyId": "7159682a-b75f-462f-9dc6-71f2284eb4b9",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "DESIGN.md": {
+      "hash": "5d529c4392e925a87526f19c589b48b83c224031dcfdb97d599a904914f7c826",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\5d\\5d529c4392e925a87526f19c589b48b83c224031dcfdb97d599a904914f7c826"
+    },
+    "SCRIPT.md": {
+      "hash": "945e2534aecc263818f9a208c957424846a4565758452aed8dfde8bf61c7d5c0",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\94\\945e2534aecc263818f9a208c957424846a4565758452aed8dfde8bf61c7d5c0"
+    },
+    "STORYBOARD.md": {
+      "hash": "5856f355d5c6a507cd94593f87d5552793bd1eb793c632d04d00d8ff82f22bdb",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\58\\5856f355d5c6a507cd94593f87d5552793bd1eb793c632d04d00d8ff82f22bdb"
+    },
+    "bar-chart/index.html": {
+      "hash": "1f16e7857f43f8d634be46ea2c2d1522325200c873aa7b285e8b47b29b9e6fdb",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\1f\\1f16e7857f43f8d634be46ea2c2d1522325200c873aa7b285e8b47b29b9e6fdb"
+    },
+    "index.html": {
+      "hash": "72c2d90c76280f1e9f1a6f3178669fa2f3463dc11cd1dde5966ecdd568a36e76",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\72\\72c2d90c76280f1e9f1a6f3178669fa2f3463dc11cd1dde5966ecdd568a36e76"
+    },
+    "narration.txt": {
+      "hash": "bf7796e47acc4b5f64b3cddc48bf6b86d5870896c7ef3fb405522b67d4851ec3",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\bf\\bf7796e47acc4b5f64b3cddc48bf6b86d5870896c7ef3fb405522b67d4851ec3"
+    },
+    "promo-source.png": {
+      "hash": "7925b72c90dadadad8eb08b4a6c7b4bd14d46050535e6f3dce206835ecaead36",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\79\\7925b72c90dadadad8eb08b4a6c7b4bd14d46050535e6f3dce206835ecaead36"
+    },
+    "static-no-rotation.png": {
+      "hash": "1b5383c8e6dccbba8b541c3317b7de602f0b3afff1e1ba1f964c879e0aa8a615",
+      "content": "C:\\Users\\Ellen\\.cache\\hyperframes\\history\\7159682a-b75f-462f-9dc6-71f2284eb4b9\\blobs\\1b\\1b5383c8e6dccbba8b541c3317b7de602f0b3afff1e1ba1f964c879e0aa8a615"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

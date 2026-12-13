@@ -1,0 +1,14 @@
+
+> bossom-power@0.1.0 dev
+> vinext dev
+
+
+  vinext dev  (Vite 8.0.13)
+
+18:22:37 [vite] (ssr) Re-optimizing dependencies because vite config has changed
+18:22:37 [vite] (rsc) Re-optimizing dependencies because vite config has changed
+18:22:39 [vite] (ssr) [optimizer] bundling dependencies...
+18:22:45 [vite] (client) Re-optimizing dependencies because vite config has changed
+Port 3000 is in use, trying another one...
+  ➜  Local:   http://localhost:3001/
+  ➜  Debug:   http://localhost:3001/__debug

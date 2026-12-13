@@ -1,0 +1,26 @@
+
+  #  C:\WINDOWS\system32\cmd.exe[21172]: std::shared_ptr<InitializationResultImpl> __cdecl node::InitializeOncePerProcessInternal(const std::vector<std::string> &, ProcessInitializationFlags::Flags) at src\node.cc:1221
+  #  Assertion failed: ncrypto::CSPRNG(nullptr, 0)
+
+----- Native stack trace -----
+
+ 1: 00007FF7F67EBADA EVP_MD_meth_get_input_blocksize+196378
+ 2: 00007FF7F6845E06 node::InitializeOncePerProcess+2790
+ 3: 00007FF7F6846EEC node::Start+156
+ 4: 00007FF7F78650C2 AES_cbc_encrypt+2546
+ 5: 00007FF7F86D8FF4 v8::base::UnsignedDivisionByConstant<unsigned __int64>+2833348
+ 6: 00007FFEA1AA7374 BaseThreadInitThunk+20
+ 7: 00007FFEA395CC91 RtlUserThreadStart+33
+
+  #  C:\WINDOWS\system32\cmd.exe[24960]: std::shared_ptr<InitializationResultImpl> __cdecl node::InitializeOncePerProcessInternal(const std::vector<std::string> &, ProcessInitializationFlags::Flags) at src\node.cc:1221
+  #  Assertion failed: ncrypto::CSPRNG(nullptr, 0)
+
+----- Native stack trace -----
+
+ 1: 00007FF7F67EBADA EVP_MD_meth_get_input_blocksize+196378
+ 2: 00007FF7F6845E06 node::InitializeOncePerProcess+2790
+ 3: 00007FF7F6846EEC node::Start+156
+ 4: 00007FF7F78650C2 AES_cbc_encrypt+2546
+ 5: 00007FF7F86D8FF4 v8::base::UnsignedDivisionByConstant<unsigned __int64>+2833348
+ 6: 00007FFEA1AA7374 BaseThreadInitThunk+20
+ 7: 00007FFEA395CC91 RtlUserThreadStart+33
